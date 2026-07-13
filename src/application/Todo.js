@@ -1,3 +1,5 @@
+import { parseISO } from 'date-fns';
+
 export const createTodo = (
   initialTitle,
   initialDescription,
@@ -7,7 +9,12 @@ export const createTodo = (
   let title = initialTitle;
   let description = initialDescription;
   let isComplete = false;
-  let dueDate = initialDueDate;
+
+  // Parse the due date
+  let dueDate =
+    typeof initialDueDate === 'string'
+      ? parseISO(initialDueDate)
+      : initialDueDate;
   let priority = initialPriority;
 
   const toggleComplete = () => {
