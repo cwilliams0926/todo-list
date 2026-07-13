@@ -1,4 +1,4 @@
-# webpack-template
+# todo-list
 
 [Description]
 
