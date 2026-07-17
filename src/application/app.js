@@ -14,11 +14,21 @@ export const createApp = () => {
   const getAllProjects = () => [...allProjects];
 
   const addProject = (name) => {
+    if (!name.trim()) {
+      console.log('Project name cannot be empty.');
+      return;
+    }
+
     const newProject = createProject(name);
     allProjects.push(newProject);
   };
 
   const removeProject = (id) => {
+    if (getProject(id) === getDefaultProject()) {
+      console.log('You cannot remove the default project.');
+      return;
+    }
+
     const index = allProjects.indexOf(getProject(id));
     if (index === -1) {
       console.log(`No project found with id ${id}`);

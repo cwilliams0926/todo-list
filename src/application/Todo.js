@@ -6,10 +6,10 @@ export const createTodo = (
   initialDueDate,
   initialPriority
 ) => {
+  const id = crypto.randomUUID();
   let title = initialTitle;
   let description = initialDescription;
   let isComplete = false;
-  const id = crypto.randomUUID();
 
   // Parse the due date
   let dueDate =

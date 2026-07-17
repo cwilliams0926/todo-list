@@ -9,8 +9,12 @@ export const createProject = (initialName) => {
 
   const getTodos = () => [...todos];
 
-  const addTodo = (name) => {
-    todos.push(name);
+  const addTodo = (todo) => {
+    if (!todo) {
+      console.log('Invalid todo.');
+      return;
+    }
+    todos.push(todo);
   };
 
   const removeTodo = (id) => {
