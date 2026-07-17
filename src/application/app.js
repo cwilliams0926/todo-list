@@ -17,6 +17,17 @@ export const createApp = () => {
 
   const removeProject = (name) => {
     const index = allProjects.indexOf(getProject(name));
+    if (index === -1) {
+      console.log(`No project found named "${name}"`);
+      return;
+    }
     allProjects.splice(index, 1);
   };
+
+  const displayProjectNames = () => {
+    const projectNames = allProjects.map((project) => project.name);
+    console.log(projectNames);
+  };
+
+  return { getProject, addProject, removeProject, displayProjectNames };
 };
