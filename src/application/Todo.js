@@ -9,6 +9,7 @@ export const createTodo = (
   let title = initialTitle;
   let description = initialDescription;
   let isComplete = false;
+  const id = crypto.randomUUID();
 
   // Parse the due date
   let dueDate =
@@ -46,6 +47,9 @@ export const createTodo = (
     },
     get priority() {
       return priority;
+    },
+    get id() {
+      return id;
     },
   };
 };
