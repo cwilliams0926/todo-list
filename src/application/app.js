@@ -1,4 +1,3 @@
-import { createTodo } from './Todo.js';
 import { createProject } from './Project.js';
 
 export const createApp = () => {
@@ -9,6 +8,8 @@ export const createApp = () => {
   const getProject = (name) => {
     return allProjects.find((project) => project.name === name);
   };
+
+  const getAllProjects = () => [...allProjects];
 
   const addProject = (name) => {
     const newProject = createProject(name);
@@ -29,5 +30,11 @@ export const createApp = () => {
     console.log(projectNames);
   };
 
-  return { getProject, addProject, removeProject, displayProjectNames };
+  return {
+    getProject,
+    getAllProjects,
+    addProject,
+    removeProject,
+    displayProjectNames,
+  };
 };
