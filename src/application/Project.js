@@ -1,24 +1,40 @@
-export const createProject = (name) => {
+export const createProject = (initialName) => {
   const todos = [];
+  const id = crypto.randomUUID();
+  let name = initialName;
 
-  const getTodo = (title) => {
-    return todos.find((todo) => todo.title === title);
+  const getTodo = (id) => {
+    return todos.find((todo) => todo.id === id);
   };
 
   const getTodos = () => [...todos];
 
-  const addTodo = (title) => {
-    todos.push(title);
+  const addTodo = (name) => {
+    todos.push(name);
   };
 
-  const removeTodo = (title) => {
-    const index = todos.indexOf(getTodo(title));
+  const removeTodo = (id) => {
+    const index = todos.indexOf(getTodo(id));
     if (index === -1) {
-      console.log(`No todo found named "${title}"`);
+      console.log(`No todo found with id ${id}`);
       return;
     }
     todos.splice(index, 1);
   };
 
-  return { name, getTodo, getTodos, addTodo, removeTodo };
+  return {
+    getTodo,
+    getTodos,
+    addTodo,
+    removeTodo,
+    get name() {
+      return name;
+    },
+    set name(newName) {
+      name = newName;
+    },
+    get id() {
+      return id;
+    },
+  };
 };

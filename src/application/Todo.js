@@ -48,6 +48,9 @@ export const createTodo = (
     get priority() {
       return priority;
     },
+    set priority(newPriority) {
+      priority = newPriority;
+    },
     get id() {
       return id;
     },

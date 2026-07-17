@@ -5,8 +5,10 @@ export const createApp = () => {
   const defaultProject = createProject('Default');
   allProjects.push(defaultProject);
 
-  const getProject = (name) => {
-    return allProjects.find((project) => project.name === name);
+  const getDefaultProject = () => defaultProject;
+
+  const getProject = (id) => {
+    return allProjects.find((project) => project.id === id);
   };
 
   const getAllProjects = () => [...allProjects];
@@ -16,10 +18,10 @@ export const createApp = () => {
     allProjects.push(newProject);
   };
 
-  const removeProject = (name) => {
-    const index = allProjects.indexOf(getProject(name));
+  const removeProject = (id) => {
+    const index = allProjects.indexOf(getProject(id));
     if (index === -1) {
-      console.log(`No project found named "${name}"`);
+      console.log(`No project found with id ${id}`);
       return;
     }
     allProjects.splice(index, 1);
@@ -31,6 +33,7 @@ export const createApp = () => {
   };
 
   return {
+    getDefaultProject,
     getProject,
     getAllProjects,
     addProject,
