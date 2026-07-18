@@ -21,6 +21,7 @@ export const createApp = () => {
 
     const newProject = createProject(name);
     allProjects.push(newProject);
+    return newProject;
   };
 
   const removeProject = (id) => {
@@ -29,11 +30,12 @@ export const createApp = () => {
       return;
     }
 
-    const index = allProjects.indexOf(getProject(id));
+    const index = allProjects.findIndex((project) => project.id === id);
     if (index === -1) {
       console.log(`No project found with id ${id}`);
       return;
     }
+
     allProjects.splice(index, 1);
   };
 
