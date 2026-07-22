@@ -1,6 +1,15 @@
 body {
-  min-height: 100vh;
-  font-family: var(--font-family);
   display: grid;
   grid-template-columns: 256px 1fr;
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: min-content 1fr min-content;
+}
+
+.project-header-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
 }

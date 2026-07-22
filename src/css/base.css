@@ -1,9 +1,58 @@
 :root {
-  --alabaster-grey: #dfe0e2;
-  --cool-steel: #a2aebb;
-  --pacific-blue: #75abbc;
-  --turquoise-surf: #23b5d3;
-  --ink-black: #071013;
+  --bg0: #dfe0e2;
+  --bg1: #a2aebb;
+  --aqua: #75abbc;
+  --blue: #23b5d3;
+  --black: #071013;
 
   --font-family: system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-family);
+}
+
+.sidebar {
+  padding: 16px;
+  background-color: var(--blue);
+}
+
+.sidebar-header {
+  color: var(--black);
+}
+
+main {
+  padding: 16px;
+  background-color: var(--bg0);
+}
+
+.add-button {
+  border: none;
+  border-radius: 4px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.project-button {
+  background-color: var(--bg0);
+  color: var(--black);
+}
+
+.project-button:hover {
+  background-color: color-mix(in srgb, var(--bg0), black 10%);
+}
+
+.todo-button {
+  background-color: var(--blue);
+  color: var(--black);
+  width: 160px;
+}
+
+.todo-button:hover {
+  background-color: color-mix(in srgb, var(--blue), black 10%);
+}
+
+.project-header {
+  color: var(--black);
 }
