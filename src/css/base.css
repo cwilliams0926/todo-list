@@ -1,3 +1,9 @@
 :root {
-  font-family: system-ui, sans-serif;
+  --alabaster-grey: #dfe0e2;
+  --cool-steel: #a2aebb;
+  --pacific-blue: #75abbc;
+  --turquoise-surf: #23b5d3;
+  --ink-black: #071013;
+
+  --font-family: system-ui, sans-serif;
 }
