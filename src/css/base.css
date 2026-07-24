@@ -1,9 +1,9 @@
 :root {
-  --bg0: #dfe0e2;
-  --bg1: #a2aebb;
-  --aqua: #75abbc;
-  --blue: #23b5d3;
-  --black: #071013;
+  --bg0: #e8d7f1;
+  --bg1: #d3bccc;
+  --lavender: #a167a5;
+  --velvet: #4a306d;
+  --deepblue: #0e273c;
 
   --font-family: system-ui, sans-serif;
 }
@@ -15,11 +15,11 @@ body {
 
 .sidebar {
   padding: 16px;
-  background-color: var(--blue);
+  background-color: var(--bg1);
 }
 
 .sidebar-header {
-  color: var(--black);
+  color: var(--deepblue);
 }
 
 main {
@@ -32,27 +32,19 @@ main {
   border-radius: 4px;
   height: 36px;
   cursor: pointer;
+  background-color: var(--deepblue);
+  color: var(--bg0);
+  transition: background-color 0.3s ease-in-out;
 }
 
-.project-button {
-  background-color: var(--bg0);
-  color: var(--black);
-}
-
-.project-button:hover {
-  background-color: color-mix(in srgb, var(--bg0), black 10%);
+.add-button:hover {
+  background-color: color-mix(in srgb, var(--deepblue), black 50%);
 }
 
 .todo-button {
-  background-color: var(--blue);
-  color: var(--black);
   width: 160px;
 }
 
-.todo-button:hover {
-  background-color: color-mix(in srgb, var(--blue), black 10%);
-}
-
 .project-header {
-  color: var(--black);
+  color: var(--deepblue);
 }
