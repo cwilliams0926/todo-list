@@ -16,6 +16,7 @@ body {
 .sidebar {
   padding: 16px;
   background-color: var(--bg1);
+  gap: 16px;
 }
 
 .sidebar-header {
@@ -35,6 +36,8 @@ main {
   background-color: var(--deepblue);
   color: var(--bg0);
   transition: background-color 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
 }
 
 .add-button:hover {
@@ -47,4 +50,30 @@ main {
 
 .project-header {
   color: var(--deepblue);
+}
+
+.project-card {
+  background-color: var(--deepblue);
+  color: var(--bg0);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 36px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.project-card-icon {
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  width: 16px;
+  cursor: pointer;
+}
+
+.project-buttons {
+  display: flex;
+  gap: 4px;
 }

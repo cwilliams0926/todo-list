@@ -6,3 +6,4 @@ import { createApp } from './application/app.js';
 import { initDomController } from './DOM/domController.js';
 
 const app = createApp();
+initDomController(app);
