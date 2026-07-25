@@ -1,5 +1,6 @@
 import editIcon from '../assets/edit.svg';
 import closeIcon from '../assets/close.svg';
+import { format } from 'date-fns';
 
 export const initDomController = (app) => {
   const allProjects = app.getAllProjects();
@@ -53,6 +54,7 @@ const renderProject = (project) => {
     emptyListDiv.classList.add('empty-state');
 
     const emptyListContent = document.createElement('p');
+    emptyListContent.textContent = 'No todos yet. Add one to get started!';
     emptyListDiv.appendChild(emptyListContent);
 
     todoList.appendChild(emptyListDiv);
@@ -81,6 +83,7 @@ const renderProject = (project) => {
       default:
         priority.classList.add('low-priority');
     }
+    priority.classList.add('priority-circle');
 
     const checkBox = document.createElement('input');
     checkBox.type = 'checkbox';
@@ -91,12 +94,13 @@ const renderProject = (project) => {
     title.classList.add('todo-title');
 
     const dueDate = document.createElement('p');
-    dueDate.textContent = todo.dueDate;
+    dueDate.textContent = format(todo.dueDate, 'PP');
     dueDate.classList.add('todo-due-date');
 
     const closeButton = document.createElement('button');
     closeButton.innerHTML = closeIcon;
     closeButton.classList.add('close-button');
+    closeButton.classList.add('project-card-button');
 
     todoLeftContainer.appendChild(priority);
     todoLeftContainer.appendChild(checkBox);
