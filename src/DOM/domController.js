@@ -23,6 +23,8 @@ const renderProjects = (projects) => {
 
     const editButton = document.createElement('button');
     editButton.innerHTML = editIcon;
+    editButton.setAttribute('commandfor', 'edit-project-modal');
+    editButton.setAttribute('command', 'show-modal');
     editButton.classList.add('project-card-button');
     editButton.classList.add('edit-button');
 

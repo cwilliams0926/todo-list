@@ -41,7 +41,7 @@
   align-items: center;
   border-radius: 4px;
   overflow: hidden;
-  height: 36px;
+  height: 40px;
   padding: 8px;
   cursor: pointer;
 }
@@ -118,6 +118,7 @@
   height: 20px;
   border: 0;
   border-radius: 8px;
+  accent-color: var(--deepblue);
 }
 
 .empty-state {
@@ -126,4 +127,48 @@
   border: dashed 2px color-mix(in srgb, var(--bg1), black 20%);
   padding: 20px;
   text-align: center;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.input-element {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-element input {
+  background-color: var(--bg0);
+  outline: 0;
+  border: solid 1px var(--deepblue);
+  border-radius: 4px;
+  height: 36px;
+}
+
+.modal-buttons {
+  align-self: flex-end;
+}
+
+.save-button,
+.cancel-button {
+  cursor: pointer;
+}
+
+.cancel-button {
+  background-color: var(--bg0);
+  border: 1px solid var(--deepblue);
+  border-radius: 4px;
+  height: 36px;
+}
+
+.save-button {
+  background-color: var(--deepblue);
+  color: var(--bg0);
+  border: 0;
+  border-radius: 4px;
+  height: 36px;
 }
