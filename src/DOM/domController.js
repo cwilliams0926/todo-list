@@ -35,4 +35,16 @@ const renderProjects = (projects) => {
   });
 };
 
-const setupEventListeners = (app) => { };
+const renderTodo = (project) => { };
+
+const renderProject = (project) => { };
+
+const setupEventListeners = (app) => {
+  const projectHeader = document.querySelector('#project-header');
+  const projectCards = document.querySelectorAll('.project-card');
+  projectCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      // TODO: render project for currently clicked project
+    });
+  });
+};
