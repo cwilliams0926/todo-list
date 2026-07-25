@@ -43,6 +43,71 @@ const renderTodo = (project) => { };
 const renderProject = (project) => {
   const projectHeader = document.querySelector('#project-header');
   projectHeader.textContent = project.name;
+
+  const todoList = document.querySelector('#todo-list');
+  todoList.replaceChildren();
+
+  const allTodos = project.getTodos();
+  if (allTodos.length === 0) {
+    const emptyListDiv = document.createElement('div');
+    emptyListDiv.classList.add('empty-state');
+
+    const emptyListContent = document.createElement('p');
+    emptyListDiv.appendChild(emptyListContent);
+
+    todoList.appendChild(emptyListDiv);
+
+    return;
+  }
+
+  allTodos.forEach((todo) => {
+    const todoCard = document.createElement('div');
+    todoCard.classList.add('todo-card');
+
+    const todoLeftContainer = document.createElement('div');
+    todoLeftContainer.classList.add('todo-left-container');
+
+    const todoRightContainer = document.createElement('div');
+    todoRightContainer.classList.add('todo-right-container');
+
+    const priority = document.createElement('div');
+    switch (todo.priority) {
+      case 'high':
+        priority.classList.add('high-priority');
+        break;
+      case 'medium':
+        priority.classList.add('medium-priority');
+        break;
+      default:
+        priority.classList.add('low-priority');
+    }
+
+    const checkBox = document.createElement('input');
+    checkBox.type = 'checkbox';
+    checkBox.classList.add('check-box');
+
+    const title = document.createElement('p');
+    title.textContent = todo.title;
+    title.classList.add('todo-title');
+
+    const dueDate = document.createElement('p');
+    dueDate.textContent = todo.dueDate;
+    dueDate.classList.add('todo-due-date');
+
+    const closeButton = document.createElement('button');
+    closeButton.innerHTML = closeIcon;
+    closeButton.classList.add('close-button');
+
+    todoLeftContainer.appendChild(priority);
+    todoLeftContainer.appendChild(checkBox);
+    todoLeftContainer.appendChild(title);
+    todoRightContainer.appendChild(dueDate);
+    todoRightContainer.appendChild(closeButton);
+    todoCard.appendChild(todoLeftContainer);
+    todoCard.appendChild(todoRightContainer);
+
+    todoList.appendChild(todoCard);
+  });
 };
 
 const setupEventListeners = (app) => {
