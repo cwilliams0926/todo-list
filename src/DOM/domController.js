@@ -105,6 +105,11 @@ const renderProject = (project) => {
     dueDate.textContent = format(todo.dueDate, 'PP');
     dueDate.classList.add('todo-due-date');
 
+    const editButton = document.createElement('button');
+    editButton.innerHTML = editIcon;
+    editButton.classList.add('edit-button');
+    editButton.classList.add('project-card-button');
+
     const closeButton = document.createElement('button');
     closeButton.innerHTML = closeIcon;
     closeButton.classList.add('close-button');
@@ -114,6 +119,7 @@ const renderProject = (project) => {
     todoLeftContainer.appendChild(checkBox);
     todoLeftContainer.appendChild(title);
     todoRightContainer.appendChild(dueDate);
+    todoRightContainer.appendChild(editButton);
     todoRightContainer.appendChild(closeButton);
     todoCard.appendChild(todoLeftContainer);
     todoCard.appendChild(todoRightContainer);
