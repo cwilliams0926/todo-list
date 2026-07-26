@@ -44,3 +44,31 @@ dialog {
   box-shadow: var(--shadow-elevation-medium);
   background-color: var(--bg1);
 }
+
+label {
+  display: block;
+  margin: 0;
+}
+
+input,
+textarea,
+select {
+  background-color: var(--bg0);
+  outline: 0;
+  border: solid 1px var(--deepblue);
+  border-radius: 4px;
+  padding: 8px;
+}
+
+input,
+select {
+  height: 36px;
+}
+
+textarea {
+  resize: none;
+}
+
+label {
+  color: color-mix(in srgb, var(--deepblue), transparent 20%);
+}

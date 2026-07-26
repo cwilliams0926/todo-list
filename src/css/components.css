@@ -16,9 +16,6 @@
   background-color: var(--deepblue);
   color: var(--bg0);
   transition: background-color 0.3s ease-in-out;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .add-button:hover {
@@ -36,9 +33,6 @@
 .project-card {
   background-color: var(--deepblue);
   color: var(--bg0);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   border-radius: 4px;
   overflow: hidden;
   height: 40px;
@@ -54,45 +48,15 @@
   cursor: pointer;
 }
 
-.project-buttons {
-  display: flex;
-  gap: 4px;
-}
-
-.project-div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .todo-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   padding-top: 16px;
 }
 
 .todo-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   background-color: var(--deepblue);
   border-radius: 4px;
   color: var(--bg0);
   padding: 8px;
-}
-
-.todo-left-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.todo-right-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: flex-end;
 }
 
 .priority-circle {
@@ -129,31 +93,6 @@
   text-align: center;
 }
 
-.modal-form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.input-element {
-  display: flex;
-  flex-direction: column;
-}
-
-.input-element input {
-  background-color: var(--bg0);
-  outline: 0;
-  border: solid 1px var(--deepblue);
-  border-radius: 4px;
-  height: 36px;
-  padding: 8px;
-}
-
-.modal-buttons {
-  align-self: flex-end;
-}
-
 .save-button,
 .cancel-button {
   cursor: pointer;
@@ -177,4 +116,12 @@
 .todo-due-date {
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--bg0), transparent 40%);
+}
+
+.modal-header {
+  color: var(--deepblue);
+}
+
+.modal-form {
+  margin-top: 8px;
 }
