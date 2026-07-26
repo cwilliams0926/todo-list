@@ -99,4 +99,6 @@ body {
 .modal-buttons {
   grid-column: 2 / 3;
   justify-self: end;
+  display: flex;
+  gap: 8px;
 }
