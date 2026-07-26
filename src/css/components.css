@@ -173,3 +173,8 @@
   border-radius: 4px;
   height: 36px;
 }
+
+.todo-due-date {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--bg0), transparent 40%);
+}
