@@ -9,7 +9,12 @@
     <aside class="sidebar">
       <h1 class="sidebar-header">Todo App</h1>
       <div class="project-div" id="project-div"></div>
-      <button class="add-button project-button" id="project-button">
+      <button
+        class="add-button project-button"
+        id="project-button"
+        command="show-modal"
+        commandfor="add-project-modal"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           height="16px"
@@ -56,6 +61,36 @@
           </button>
 
           <button type="submit" class="save-button" id="project-save-button">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="add-project-modal" closedby="any">
+      <h2 class="modal-header">Add Project</h2>
+
+      <form method="dialog" class="modal-form">
+        <div class="input-element">
+          <label for="add-project-input">Name</label>
+          <input type="text" id="add-project-input" name="add-project-input" />
+        </div>
+
+        <div class="modal-buttons">
+          <button
+            class="cancel-button"
+            id="add-project-cancel-button"
+            type="button"
+            commandfor="add-project-modal"
+            command="close"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-button"
+            id="add-project-save-button"
+          >
             Save Changes
           </button>
         </div>
