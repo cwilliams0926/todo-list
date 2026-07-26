@@ -161,5 +161,58 @@
         </div>
       </form>
     </dialog>
+    <dialog class="modal" id="edit-todo-modal" closedby="any">
+      <h2 class="modal-header">Edit Todo</h2>
+
+      <form method="dialog" class="modal-form">
+        <div class="text-input-div">
+          <label for="edit-todo-input">Title</label>
+          <input type="text" id="edit-todo-input" name="edit-todo-input" />
+        </div>
+
+        <div class="description-div">
+          <label for="edit-todo-description">Description</label>
+          <textarea
+            id="edit-todo-description"
+            name="edit-todo-description"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="due-date-div">
+          <label for="edit-todo-due-date">Due Date</label>
+          <input
+            type="date"
+            id="edit-todo-due-date"
+            name="edit-todo-due-date"
+          />
+        </div>
+
+        <div class="priority-div">
+          <label for="edit-todo-priority">Priority</label>
+          <select id="edit-todo-priority" name="edit-todo-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="modal-buttons">
+          <button
+            class="cancel-button"
+            id="edit-todo-cancel-button"
+            type="button"
+            commandfor="edit-todo-modal"
+            command="close"
+          >
+            Cancel
+          </button>
+
+          <button type="submit" class="save-button" id="edit-todo-save-button">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

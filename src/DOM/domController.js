@@ -109,6 +109,8 @@ const renderProject = (project) => {
     editButton.innerHTML = editIcon;
     editButton.classList.add('edit-button');
     editButton.classList.add('project-card-button');
+    editButton.setAttribute('command', 'show-modal');
+    editButton.setAttribute('commandfor', 'edit-todo-modal');
 
     const closeButton = document.createElement('button');
     closeButton.innerHTML = closeIcon;
