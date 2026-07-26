@@ -30,8 +30,24 @@
     <main class="project-area">
       <header class="project-header-area">
         <h1 class="project-header" id="project-header">Dummy Project</h1>
-        <button class="add-button todo-button" id="todo-button">
-          + Add Todo
+        <button
+          class="add-button todo-button"
+          id="todo-button"
+          command="show-modal"
+          commandfor="add-todo-modal"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="16px"
+            viewBox="0 -960 960 960"
+            width="16px"
+            fill="#e3e3e3"
+          >
+            <path
+              d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"
+            />
+          </svg>
+          Add Todo
         </button>
       </header>
       <div class="todo-list" id="todo-list"></div>
@@ -91,6 +107,55 @@
             class="save-button"
             id="add-project-save-button"
           >
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="add-todo-modal" closedby="any">
+      <h2 class="modal-header">Add Todo</h2>
+
+      <form method="dialog" class="modal-form">
+        <div class="input-element">
+          <label for="add-todo-input">Title</label>
+          <input type="text" id="add-todo-input" name="add-todo-input" />
+        </div>
+
+        <div class="input-element">
+          <label for="add-todo-description">Description</label>
+          <textarea
+            id="add-todo-description"
+            name="add-todo-description"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="input-element">
+          <label for="add-todo-due-date">Due Date</label>
+          <input type="date" id="add-todo-due-date" name="add-todo-due-date" />
+        </div>
+
+        <div class="input-element">
+          <label for="add-todo-priority">Priority</label>
+          <select id="add-todo-priority" name="add-todo-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="modal-buttons">
+          <button
+            class="cancel-button"
+            id="add-todo-cancel-button"
+            type="button"
+            commandfor="add-todo-modal"
+            command="close"
+          >
+            Cancel
+          </button>
+
+          <button type="submit" class="save-button" id="add-todo-save-button">
             Save Changes
           </button>
         </div>
