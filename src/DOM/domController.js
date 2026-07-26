@@ -17,26 +17,32 @@ const renderProjects = (projects) => {
 
     const projectName = document.createElement('p');
     projectName.textContent = project.name;
-
-    const projectButtons = document.createElement('div');
-    projectButtons.classList.add('project-buttons');
-
-    const editButton = document.createElement('button');
-    editButton.innerHTML = editIcon;
-    editButton.setAttribute('commandfor', 'edit-project-modal');
-    editButton.setAttribute('command', 'show-modal');
-    editButton.classList.add('project-card-button');
-    editButton.classList.add('edit-button');
-
-    const closeButton = document.createElement('button');
-    closeButton.innerHTML = closeIcon;
-    closeButton.classList.add('project-card-button');
-    closeButton.classList.add('close-button');
-
     projectCard.appendChild(projectName);
-    projectButtons.appendChild(editButton);
-    projectButtons.appendChild(closeButton);
-    projectCard.appendChild(projectButtons);
+
+    if (project.name !== 'Default') {
+      const projectButtons = document.createElement('div');
+      projectButtons.classList.add('project-buttons');
+
+      const editButton = document.createElement('button');
+      editButton.innerHTML = editIcon;
+      editButton.setAttribute('commandfor', 'edit-project-modal');
+      editButton.setAttribute('command', 'show-modal');
+      editButton.classList.add('project-card-button');
+      editButton.classList.add('edit-button');
+
+      const closeButton = document.createElement('button');
+      closeButton.innerHTML = closeIcon;
+      closeButton.classList.add('project-card-button');
+      closeButton.classList.add('close-button');
+      projectButtons.appendChild(editButton);
+      projectButtons.appendChild(closeButton);
+      projectCard.appendChild(projectButtons);
+      projectDiv.appendChild(projectCard);
+      return;
+    }
+
+    // If default
+    projectCard.appendChild(projectName);
     projectDiv.appendChild(projectCard);
   });
 };
@@ -121,13 +127,6 @@ const setupEventListeners = (app) => {
   projectCards.forEach((card) => {
     card.addEventListener('click', () => {
       // TODO: render project for currently clicked project
-    });
-  });
-
-  const editButtons = document.querySelectorAll('.edit-button');
-  editButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      // TODO: render modal to edit the name of a project
     });
   });
 

@@ -147,6 +147,7 @@
   border: solid 1px var(--deepblue);
   border-radius: 4px;
   height: 36px;
+  padding: 8px;
 }
 
 .modal-buttons {
