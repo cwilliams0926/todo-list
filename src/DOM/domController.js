@@ -279,8 +279,12 @@ const setupEventListeners = (app) => {
   );
   projectDeleteSaveButton.addEventListener('click', () => {
     const deleteProjectModal = document.querySelector('#delete-project-modal');
-    app.removeProject(deleteProjectModal.dataset.id);
+    const deletedProjectId = deleteProjectModal.dataset.id;
+    app.removeProject(deletedProjectId);
     renderProjects(app.getAllProjects());
+    if (currentProjectId === deletedId) {
+      renderProject(app.getDefaultProject());
+    }
     deleteProjectModal.close();
   });
 
