@@ -58,7 +58,7 @@
       <form method="dialog" class="modal-form" id="edit-project-form">
         <div class="text-input-div">
           <label for="edit-project-input">Name</label>
-          <input type="text" id="edit-project-input" name="name" />
+          <input type="text" id="edit-project-input" name="name" required />
         </div>
 
         <div class="modal-buttons">
@@ -88,7 +88,7 @@
       <form method="dialog" class="modal-form" id="add-project-form">
         <div class="text-input-div">
           <label for="add-project-input">Name</label>
-          <input type="text" id="add-project-input" name="name" />
+          <input type="text" id="add-project-input" name="name" required />
         </div>
 
         <div class="modal-buttons">
@@ -118,7 +118,7 @@
       <form method="dialog" class="modal-form" id="add-todo-form">
         <div class="text-input-div">
           <label for="add-todo-input">Title</label>
-          <input type="text" id="add-todo-input" name="title" />
+          <input type="text" id="add-todo-input" name="title" required />
         </div>
 
         <div class="description-div">
@@ -132,12 +132,12 @@
 
         <div class="due-date-div">
           <label for="add-todo-due-date">Due Date</label>
-          <input type="date" id="add-todo-due-date" name="due-date" />
+          <input type="date" id="add-todo-due-date" name="due-date" required />
         </div>
 
         <div class="priority-div">
           <label for="add-todo-priority">Priority</label>
-          <select id="add-todo-priority" name="priority">
+          <select id="add-todo-priority" name="priority" required>
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
@@ -167,7 +167,7 @@
       <form method="dialog" class="modal-form" id="edit-todo-form">
         <div class="text-input-div">
           <label for="edit-todo-input">Title</label>
-          <input type="text" id="edit-todo-input" name="title" />
+          <input type="text" id="edit-todo-input" name="title" required />
         </div>
 
         <div class="description-div">
@@ -181,12 +181,12 @@
 
         <div class="due-date-div">
           <label for="edit-todo-due-date">Due Date</label>
-          <input type="date" id="edit-todo-due-date" name="due-date" />
+          <input type="date" id="edit-todo-due-date" name="due-date" required />
         </div>
 
         <div class="priority-div">
           <label for="edit-todo-priority">Priority</label>
-          <select id="edit-todo-priority" name="priority">
+          <select id="edit-todo-priority" name="priority" required>
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
