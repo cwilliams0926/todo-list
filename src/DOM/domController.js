@@ -39,8 +39,6 @@ const renderProjects = (projects) => {
       closeButton.innerHTML = closeIcon;
       closeButton.classList.add('project-card-button');
       closeButton.classList.add('close-button');
-      closeButton.setAttribute('command', 'show-modal');
-      closeButton.setAttribute('commandfor', 'delete-project-modal');
 
       projectButtons.appendChild(editButton);
       projectButtons.appendChild(closeButton);
@@ -81,6 +79,7 @@ const renderProject = (project) => {
   allTodos.forEach((todo) => {
     const todoCard = document.createElement('div');
     todoCard.classList.add('todo-card');
+    todoCard.dataset.id = todo.id;
 
     const todoLeftContainer = document.createElement('div');
     todoLeftContainer.classList.add('todo-left-container');
@@ -124,8 +123,6 @@ const renderProject = (project) => {
     closeButton.innerHTML = closeIcon;
     closeButton.classList.add('close-button');
     closeButton.classList.add('project-card-button');
-    closeButton.setAttribute('command', 'show-modal');
-    closeButton.setAttribute('commandfor', 'delete-todo-modal');
 
     todoLeftContainer.appendChild(priority);
     todoLeftContainer.appendChild(checkBox);
