@@ -138,6 +138,19 @@ const renderProject = (project) => {
 };
 
 const setupEventListeners = (app) => {
+  const todoList = document.querySelector('#todo-list');
+  todoList.addEventListener('click', (event) => {
+    const todoCard = event.target.closest('.todo-card');
+    if (!todoCard) return;
+    if (event.target.closest('.edit-button')) return;
+    if (event.target.closest('.delete-button')) {
+      const todoId = todoCard.dataset.id;
+      const deleteTodoModal = document.querySelector('#delete-todo-modal');
+      deleteTodoModal.dataset.id = todoId;
+      deleteTodoModal.showModal();
+    }
+  });
+
   const projectDiv = document.querySelector('#project-div');
   projectDiv.addEventListener('click', (event) => {
     const projectCard = event.target.closest('.project-card');
@@ -149,7 +162,7 @@ const setupEventListeners = (app) => {
         '#delete-project-modal'
       );
       deleteProjectModal.dataset.id = projectId;
-      deleteProjectModal.show();
+      deleteProjectModal.showModal();
       return;
     }
     const projectId = projectCard.dataset.id;
@@ -196,5 +209,17 @@ const setupEventListeners = (app) => {
     app.removeProject(deleteProjectModal.dataset.id);
     renderProjects(app.getAllProjects());
     deleteProjectModal.close();
+  });
+
+  const todoDeleteSaveButton = document.querySelector(
+    '#todo-delete-save-button'
+  );
+  todoDeleteSaveButton.addEventListener('click', () => {
+    const deleteTodoModal = document.querySelector('#delete-todo-modal');
+    const todoId = deleteTodoModal.dataset.id;
+    const project = app.getProject(currentProjectId);
+    project.removeTodo(todoId);
+    renderProject(project);
+    deleteTodoModal.close();
   });
 };
