@@ -31,13 +31,18 @@
 }
 
 .project-card {
-  background-color: var(--deepblue);
-  color: var(--bg0);
+  background-color: var(--bg0);
+  color: var(--deepblue);
   border-radius: 4px;
   overflow: hidden;
   height: 40px;
   padding: 8px;
   cursor: pointer;
+}
+
+.active-project {
+  background-color: var(--deepblue);
+  color: var(--bg0);
 }
 
 .project-card-button {
@@ -124,4 +129,10 @@
 
 .modal-form {
   margin-top: 8px;
+}
+
+.completed .todo-title,
+.completed .todo-due-date {
+  text-decoration: line-through;
+  opacity: 0.6;
 }

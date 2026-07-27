@@ -6,9 +6,8 @@ import { createTodo } from '../application/Todo.js';
 let currentProjectId = null;
 
 export const initDomController = (app) => {
-  const allProjects = app.getAllProjects();
-  renderProjects(allProjects);
   renderProject(app.getDefaultProject());
+  renderProjects(app.getAllProjects());
   setupEventListeners(app);
 };
 
@@ -19,6 +18,10 @@ const renderProjects = (projects) => {
     const projectCard = document.createElement('div');
     projectCard.classList.add('project-card');
     projectCard.dataset.id = project.id;
+
+    if (project.id === currentProjectId) {
+      projectCard.classList.add('active-project');
+    }
 
     const projectName = document.createElement('p');
     projectName.textContent = project.name;
@@ -101,6 +104,7 @@ const renderProject = (project) => {
     const checkBox = document.createElement('input');
     checkBox.type = 'checkbox';
     checkBox.classList.add('check-box');
+    checkBox.checked = todo.isComplete;
 
     const title = document.createElement('p');
     title.textContent = todo.title;
@@ -120,6 +124,10 @@ const renderProject = (project) => {
     deleteButton.classList.add('delete-button');
     deleteButton.classList.add('project-card-button');
 
+    if (todo.isComplete) {
+      todoCard.classList.add('completed');
+    }
+
     todoLeftContainer.appendChild(priority);
     todoLeftContainer.appendChild(checkBox);
     todoLeftContainer.appendChild(title);
@@ -138,6 +146,15 @@ const setupEventListeners = (app) => {
   todoList.addEventListener('click', (event) => {
     const todoCard = event.target.closest('.todo-card');
     if (!todoCard) return;
+    if (event.target.classList.contains('check-box')) {
+      const project = app.getProject(currentProjectId);
+      const todoId = todoCard.dataset.id;
+      const todo = project.getTodo(todoId);
+      todo.toggleComplete();
+      todoCard.classList.toggle('completed');
+      return;
+    }
+
     if (event.target.closest('.edit-button')) {
       const project = app.getProject(currentProjectId);
       const todoId = todoCard.dataset.id;
@@ -197,6 +214,7 @@ const setupEventListeners = (app) => {
     }
     const projectId = projectCard.dataset.id;
     renderProject(app.getProject(projectId));
+    renderProjects(app.getAllProjects());
   });
 
   const addProjectSaveButton = document.querySelector(
