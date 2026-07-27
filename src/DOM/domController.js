@@ -30,8 +30,6 @@ const renderProjects = (projects) => {
 
       const editButton = document.createElement('button');
       editButton.innerHTML = editIcon;
-      editButton.setAttribute('commandfor', 'edit-project-modal');
-      editButton.setAttribute('command', 'show-modal');
       editButton.classList.add('project-card-button');
       editButton.classList.add('edit-button');
 
@@ -116,8 +114,6 @@ const renderProject = (project) => {
     editButton.innerHTML = editIcon;
     editButton.classList.add('edit-button');
     editButton.classList.add('project-card-button');
-    editButton.setAttribute('command', 'show-modal');
-    editButton.setAttribute('commandfor', 'edit-todo-modal');
 
     const deleteButton = document.createElement('button');
     deleteButton.innerHTML = closeIcon;
@@ -142,7 +138,32 @@ const setupEventListeners = (app) => {
   todoList.addEventListener('click', (event) => {
     const todoCard = event.target.closest('.todo-card');
     if (!todoCard) return;
-    if (event.target.closest('.edit-button')) return;
+    if (event.target.closest('.edit-button')) {
+      const project = app.getProject(currentProjectId);
+      const todoId = todoCard.dataset.id;
+      const todo = project.getTodo(todoId);
+      const todoTitle = todo.title;
+      const todoDescription = todo.description;
+      const todoDueDate = todo.dueDate;
+      const todoPriority = todo.priority;
+
+      const editTodoInput = document.querySelector('#edit-todo-input');
+      const editTodoDescription = document.querySelector(
+        '#edit-todo-description'
+      );
+      const editTodoDueDate = document.querySelector('#edit-todo-due-date');
+      const editTodoPriority = document.querySelector('#edit-todo-priority');
+
+      editTodoInput.value = todoTitle;
+      editTodoDescription.value = todoDescription;
+      editTodoDueDate.value = todoDueDate;
+      editTodoPriority.value = todoPriority;
+
+      const editTodoModal = document.querySelector('#edit-todo-modal');
+      editTodoModal.dataset.id = todoId;
+      editTodoModal.showModal();
+      return;
+    }
     if (event.target.closest('.delete-button')) {
       const todoId = todoCard.dataset.id;
       const deleteTodoModal = document.querySelector('#delete-todo-modal');
@@ -155,7 +176,16 @@ const setupEventListeners = (app) => {
   projectDiv.addEventListener('click', (event) => {
     const projectCard = event.target.closest('.project-card');
     if (!projectCard) return;
-    if (event.target.closest('.edit-button')) return;
+    if (event.target.closest('.edit-button')) {
+      const projectId = projectCard.dataset.id;
+      const projectName = app.getProject(projectId).name;
+      const editProjectModal = document.querySelector('#edit-project-modal');
+      const editProjectInput = document.querySelector('#edit-project-input');
+      editProjectModal.dataset.id = projectId;
+      editProjectInput.value = projectName;
+      editProjectModal.showModal();
+      return;
+    }
     if (event.target.closest('.delete-button')) {
       const projectId = projectCard.dataset.id;
       const deleteProjectModal = document.querySelector(
@@ -184,6 +214,29 @@ const setupEventListeners = (app) => {
     dialog.close();
   });
 
+  const editProjectSaveButton = document.querySelector(
+    '#edit-project-save-button'
+  );
+  editProjectSaveButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    const dialog = document.querySelector('#edit-project-modal');
+    const projectId = dialog.dataset.id;
+    const form = document.forms['edit-project-form'];
+    const name = form['name'].value;
+    const project = app.getProject(projectId);
+    project.name = name;
+    const allProjects = app.getAllProjects();
+    renderProjects(allProjects);
+    // Fix this later
+    /*
+    if (currentProjectId === projectId) {
+      renderProject(projectId);
+    }
+    */
+    form.reset();
+    dialog.close();
+  });
+
   const addTodoSaveButton = document.querySelector('#add-todo-save-button');
   addTodoSaveButton.addEventListener('click', (event) => {
     event.preventDefault();
@@ -196,6 +249,29 @@ const setupEventListeners = (app) => {
     const priority = form['priority'].value;
     const newTodo = createTodo(title, description, dueDate, priority);
     project.addTodo(newTodo);
+    renderProject(project);
+    form.reset();
+    dialog.close();
+  });
+
+  const editTodoSaveButton = document.querySelector('#edit-todo-save-button');
+  editTodoSaveButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    const project = app.getProject(currentProjectId);
+    const dialog = document.querySelector('#edit-todo-modal');
+    const form = document.forms['edit-todo-form'];
+    const title = form['title'].value;
+    const description = form['description'].value;
+    const dueDate = form['due-date'].value;
+    const priority = form['priority'].value;
+
+    const todoId = dialog.dataset.id;
+    const todo = project.getTodo(todoId);
+    todo.title = title;
+    todo.description = description;
+    todo.dueDate = dueDate;
+    todo.priority = priority;
+
     renderProject(project);
     form.reset();
     dialog.close();
