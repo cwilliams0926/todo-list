@@ -156,7 +156,7 @@ const setupEventListeners = (app) => {
 
       editTodoInput.value = todoTitle;
       editTodoDescription.value = todoDescription;
-      editTodoDueDate.value = todoDueDate;
+      editTodoDueDate.value = format(todoDueDate, 'yyyy-MM-dd');
       editTodoPriority.value = todoPriority;
 
       const editTodoModal = document.querySelector('#edit-todo-modal');
