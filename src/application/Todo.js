@@ -43,7 +43,7 @@ export const createTodo = (
       return dueDate;
     },
     set dueDate(newDate) {
-      dueDate = newDate;
+      dueDate = typeof newDate === 'string' ? parseISO(newDate) : newDate;
     },
     get priority() {
       return priority;

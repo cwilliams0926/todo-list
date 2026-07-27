@@ -227,12 +227,9 @@ const setupEventListeners = (app) => {
     project.name = name;
     const allProjects = app.getAllProjects();
     renderProjects(allProjects);
-    // Fix this later
-    /*
     if (currentProjectId === projectId) {
-      renderProject(projectId);
+      renderProject(project);
     }
-    */
     form.reset();
     dialog.close();
   });
