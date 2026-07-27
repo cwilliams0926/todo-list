@@ -2,6 +2,7 @@ import editIcon from '../assets/edit.svg';
 import closeIcon from '../assets/close.svg';
 import { format } from 'date-fns';
 import { createTodo } from '../application/Todo.js';
+import { saveApp } from '../application/storage.js';
 
 let currentProjectId = null;
 
@@ -152,6 +153,7 @@ const setupEventListeners = (app) => {
       const todo = project.getTodo(todoId);
       todo.toggleComplete();
       todoCard.classList.toggle('completed');
+      saveApp(app);
       return;
     }
 
@@ -226,6 +228,7 @@ const setupEventListeners = (app) => {
     const form = document.forms['add-project-form'];
     const name = form['name'].value;
     app.addProject(name);
+    saveApp(app);
     const allProjects = app.getAllProjects();
     renderProjects(allProjects);
     form.reset();
@@ -243,6 +246,7 @@ const setupEventListeners = (app) => {
     const name = form['name'].value;
     const project = app.getProject(projectId);
     project.name = name;
+    saveApp(app);
     const allProjects = app.getAllProjects();
     renderProjects(allProjects);
     if (currentProjectId === projectId) {
@@ -265,6 +269,7 @@ const setupEventListeners = (app) => {
     const newTodo = createTodo(title, description, dueDate, priority);
     project.addTodo(newTodo);
     renderProject(project);
+    saveApp(app);
     form.reset();
     dialog.close();
   });
@@ -288,6 +293,7 @@ const setupEventListeners = (app) => {
     todo.priority = priority;
 
     renderProject(project);
+    saveApp(app);
     form.reset();
     dialog.close();
   });
@@ -299,8 +305,9 @@ const setupEventListeners = (app) => {
     const deleteProjectModal = document.querySelector('#delete-project-modal');
     const deletedProjectId = deleteProjectModal.dataset.id;
     app.removeProject(deletedProjectId);
+    saveApp(app);
     renderProjects(app.getAllProjects());
-    if (currentProjectId === deletedId) {
+    if (currentProjectId === deletedProjectId) {
       renderProject(app.getDefaultProject());
     }
     deleteProjectModal.close();
@@ -314,6 +321,7 @@ const setupEventListeners = (app) => {
     const todoId = deleteTodoModal.dataset.id;
     const project = app.getProject(currentProjectId);
     project.removeTodo(todoId);
+    saveApp(app);
     renderProject(project);
     deleteTodoModal.close();
   });

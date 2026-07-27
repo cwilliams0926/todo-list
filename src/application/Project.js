@@ -26,17 +26,11 @@ export const createProject = (initialName) => {
     todos.splice(index, 1);
   };
 
-  const displayTodoTitles = () => {
-    const todoTitles = todos.map((todo) => todo.title);
-    console.log(todoTitles);
-  };
-
   return {
     getTodo,
     getTodos,
     addTodo,
     removeTodo,
-    displayTodoTitles,
     get name() {
       return name;
     },
