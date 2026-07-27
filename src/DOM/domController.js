@@ -36,6 +36,9 @@ const renderProjects = (projects) => {
       closeButton.innerHTML = closeIcon;
       closeButton.classList.add('project-card-button');
       closeButton.classList.add('close-button');
+      closeButton.setAttribute('command', 'show-modal');
+      closeButton.setAttribute('commandfor', 'delete-project-modal');
+
       projectButtons.appendChild(editButton);
       projectButtons.appendChild(closeButton);
       projectCard.appendChild(projectButtons);
@@ -118,6 +121,8 @@ const renderProject = (project) => {
     closeButton.innerHTML = closeIcon;
     closeButton.classList.add('close-button');
     closeButton.classList.add('project-card-button');
+    closeButton.setAttribute('command', 'show-modal');
+    closeButton.setAttribute('commandfor', 'delete-todo-modal');
 
     todoLeftContainer.appendChild(priority);
     todoLeftContainer.appendChild(checkBox);
@@ -139,19 +144,6 @@ const setupEventListeners = (app) => {
       // TODO: render project for currently clicked project
       const projectId = card.dataset.id;
       renderProject(app.getProject(projectId));
-    });
-  });
-
-  const projectEditButtons = document.querySelectorAll(
-    '.project-card .edit-button'
-  );
-
-  const projectCloseButtons = document.querySelectorAll(
-    '.project-card .close-button'
-  );
-  projectCloseButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      // TODO: delete the project and re-render project list
     });
   });
 };

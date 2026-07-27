@@ -214,5 +214,59 @@
         </div>
       </form>
     </dialog>
+    <dialog class="modal" id="delete-project-modal" closedby="any">
+      <div class="delete-modal">
+        <h3 class="modal-subheader">
+          Are you sure you want to delete this project?
+        </h3>
+
+        <div class="modal-buttons">
+          <button
+            class="cancel-button"
+            id="project-delete-cancel-button"
+            type="button"
+            commandfor="delete-project-modal"
+            command="close"
+          >
+            No
+          </button>
+
+          <button
+            type="submit"
+            class="save-button"
+            id="project-delete-save-button"
+          >
+            Yes
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="delete-todo-modal" closedby="any">
+      <div class="delete-modal">
+        <h3 class="modal-subheader">
+          Are you sure you want to delete this todo?
+        </h3>
+
+        <div class="modal-buttons">
+          <button
+            class="cancel-button"
+            id="todo-delete-cancel-button"
+            type="button"
+            commandfor="delete-todo-modal"
+            command="close"
+          >
+            No
+          </button>
+
+          <button
+            type="submit"
+            class="save-button"
+            id="todo-delete-save-button"
+          >
+            Yes
+          </button>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
