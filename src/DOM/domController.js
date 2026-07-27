@@ -6,6 +6,7 @@ export const initDomController = (app) => {
   const allProjects = app.getAllProjects();
   renderProjects(allProjects);
   renderProject(app.getDefaultProject());
+  setupEventListeners(app);
 };
 
 const renderProjects = (projects) => {
@@ -14,6 +15,7 @@ const renderProjects = (projects) => {
   projects.forEach((project) => {
     const projectCard = document.createElement('div');
     projectCard.classList.add('project-card');
+    projectCard.dataset.id = project.id;
 
     const projectName = document.createElement('p');
     projectName.textContent = project.name;
@@ -135,23 +137,21 @@ const setupEventListeners = (app) => {
   projectCards.forEach((card) => {
     card.addEventListener('click', () => {
       // TODO: render project for currently clicked project
+      const projectId = card.dataset.id;
+      renderProject(app.getProject(projectId));
     });
   });
 
-  const closeButtons = document.querySelectorAll('.close-button');
-  closeButtons.forEach((button) => {
+  const projectEditButtons = document.querySelectorAll(
+    '.project-card .edit-button'
+  );
+
+  const projectCloseButtons = document.querySelectorAll(
+    '.project-card .close-button'
+  );
+  projectCloseButtons.forEach((button) => {
     button.addEventListener('click', () => {
       // TODO: delete the project and re-render project list
     });
-  });
-
-  const projectButton = document.querySelector('#project-button');
-  projectButton.addEventListener('click', () => {
-    // TODO: render modal for adding a project
-  });
-
-  const todoButton = document.querySelector('#todo-button');
-  todoButton.addEventListener('click', () => {
-    // TODO: render modal for adding a todo
   });
 };
