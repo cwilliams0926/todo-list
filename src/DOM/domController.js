@@ -35,13 +35,13 @@ const renderProjects = (projects) => {
       editButton.classList.add('project-card-button');
       editButton.classList.add('edit-button');
 
-      const closeButton = document.createElement('button');
-      closeButton.innerHTML = closeIcon;
-      closeButton.classList.add('project-card-button');
-      closeButton.classList.add('close-button');
+      const deleteButton = document.createElement('button');
+      deleteButton.innerHTML = closeIcon;
+      deleteButton.classList.add('project-card-button');
+      deleteButton.classList.add('delete-button');
 
       projectButtons.appendChild(editButton);
-      projectButtons.appendChild(closeButton);
+      projectButtons.appendChild(deleteButton);
       projectCard.appendChild(projectButtons);
       projectDiv.appendChild(projectCard);
       return;
@@ -119,17 +119,17 @@ const renderProject = (project) => {
     editButton.setAttribute('command', 'show-modal');
     editButton.setAttribute('commandfor', 'edit-todo-modal');
 
-    const closeButton = document.createElement('button');
-    closeButton.innerHTML = closeIcon;
-    closeButton.classList.add('close-button');
-    closeButton.classList.add('project-card-button');
+    const deleteButton = document.createElement('button');
+    deleteButton.innerHTML = closeIcon;
+    deleteButton.classList.add('delete-button');
+    deleteButton.classList.add('project-card-button');
 
     todoLeftContainer.appendChild(priority);
     todoLeftContainer.appendChild(checkBox);
     todoLeftContainer.appendChild(title);
     todoRightContainer.appendChild(dueDate);
     todoRightContainer.appendChild(editButton);
-    todoRightContainer.appendChild(closeButton);
+    todoRightContainer.appendChild(deleteButton);
     todoCard.appendChild(todoLeftContainer);
     todoCard.appendChild(todoRightContainer);
 
@@ -143,7 +143,15 @@ const setupEventListeners = (app) => {
     const projectCard = event.target.closest('.project-card');
     if (!projectCard) return;
     if (event.target.closest('.edit-button')) return;
-    if (event.target.closest('.delete-button')) return;
+    if (event.target.closest('.delete-button')) {
+      const projectId = projectCard.dataset.id;
+      const deleteProjectModal = document.querySelector(
+        '#delete-project-modal'
+      );
+      deleteProjectModal.dataset.id = projectId;
+      deleteProjectModal.show();
+      return;
+    }
     const projectId = projectCard.dataset.id;
     renderProject(app.getProject(projectId));
   });
@@ -178,5 +186,15 @@ const setupEventListeners = (app) => {
     renderProject(project);
     form.reset();
     dialog.close();
+  });
+
+  const projectDeleteSaveButton = document.querySelector(
+    '#project-delete-save-button'
+  );
+  projectDeleteSaveButton.addEventListener('click', () => {
+    const deleteProjectModal = document.querySelector('#delete-project-modal');
+    app.removeProject(deleteProjectModal.dataset.id);
+    renderProjects(app.getAllProjects());
+    deleteProjectModal.close();
   });
 };
