@@ -1,6 +1,9 @@
 import editIcon from '../assets/edit.svg';
 import closeIcon from '../assets/close.svg';
 import { format } from 'date-fns';
+import { createTodo } from '../application/Todo.js';
+
+let currentProjectId = null;
 
 export const initDomController = (app) => {
   const allProjects = app.getAllProjects();
@@ -52,9 +55,9 @@ const renderProjects = (projects) => {
   });
 };
 
-const renderTodo = (project) => { };
-
 const renderProject = (project) => {
+  currentProjectId = project.id;
+
   const projectHeader = document.querySelector('#project-header');
   projectHeader.textContent = project.name;
 
@@ -138,12 +141,45 @@ const renderProject = (project) => {
 };
 
 const setupEventListeners = (app) => {
-  const projectCards = document.querySelectorAll('.project-card');
-  projectCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      // TODO: render project for currently clicked project
-      const projectId = card.dataset.id;
-      renderProject(app.getProject(projectId));
-    });
+  const projectDiv = document.querySelector('#project-div');
+  projectDiv.addEventListener('click', (event) => {
+    const projectCard = event.target.closest('.project-card');
+    if (!projectCard) return;
+    if (event.target.closest('.edit-button')) return;
+    if (event.target.closest('.delete-button')) return;
+    const projectId = projectCard.dataset.id;
+    renderProject(app.getProject(projectId));
+  });
+
+  const addProjectSaveButton = document.querySelector(
+    '#add-project-save-button'
+  );
+  addProjectSaveButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    const dialog = document.querySelector('#add-project-modal');
+    const form = document.forms['add-project-form'];
+    const name = form['name'].value;
+    app.addProject(name);
+    const allProjects = app.getAllProjects();
+    renderProjects(allProjects);
+    form.reset();
+    dialog.close();
+  });
+
+  const addTodoSaveButton = document.querySelector('#add-todo-save-button');
+  addTodoSaveButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    const project = app.getProject(currentProjectId);
+    const dialog = document.querySelector('#add-todo-modal');
+    const form = document.forms['add-todo-form'];
+    const title = form['title'].value;
+    const description = form['description'].value;
+    const dueDate = form['due-date'].value;
+    const priority = form['priority'].value;
+    const newTodo = createTodo(title, description, dueDate, priority);
+    project.addTodo(newTodo);
+    renderProject(project);
+    form.reset();
+    dialog.close();
   });
 };

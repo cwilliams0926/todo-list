@@ -55,14 +55,10 @@
     <dialog class="modal" id="edit-project-modal" closedby="any">
       <h2 class="modal-header">Edit Project Name</h2>
 
-      <form method="dialog" class="modal-form">
+      <form method="dialog" class="modal-form" id="edit-project-form">
         <div class="text-input-div">
           <label for="edit-project-input">Name</label>
-          <input
-            type="text"
-            id="edit-project-input"
-            name="edit-project-input"
-          />
+          <input type="text" id="edit-project-input" name="name" />
         </div>
 
         <div class="modal-buttons">
@@ -85,10 +81,10 @@
     <dialog class="modal" id="add-project-modal" closedby="any">
       <h2 class="modal-header">Add Project</h2>
 
-      <form method="dialog" class="modal-form">
+      <form method="dialog" class="modal-form" id="add-project-form">
         <div class="text-input-div">
           <label for="add-project-input">Name</label>
-          <input type="text" id="add-project-input" name="add-project-input" />
+          <input type="text" id="add-project-input" name="name" />
         </div>
 
         <div class="modal-buttons">
@@ -115,29 +111,29 @@
     <dialog class="modal" id="add-todo-modal" closedby="any">
       <h2 class="modal-header">Add Todo</h2>
 
-      <form method="dialog" class="modal-form">
+      <form method="dialog" class="modal-form" id="add-todo-form">
         <div class="text-input-div">
           <label for="add-todo-input">Title</label>
-          <input type="text" id="add-todo-input" name="add-todo-input" />
+          <input type="text" id="add-todo-input" name="title" />
         </div>
 
         <div class="description-div">
           <label for="add-todo-description">Description</label>
           <textarea
             id="add-todo-description"
-            name="add-todo-description"
+            name="description"
             rows="4"
           ></textarea>
         </div>
 
         <div class="due-date-div">
           <label for="add-todo-due-date">Due Date</label>
-          <input type="date" id="add-todo-due-date" name="add-todo-due-date" />
+          <input type="date" id="add-todo-due-date" name="due-date" />
         </div>
 
         <div class="priority-div">
           <label for="add-todo-priority">Priority</label>
-          <select id="add-todo-priority" name="add-todo-priority">
+          <select id="add-todo-priority" name="priority">
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
@@ -164,33 +160,29 @@
     <dialog class="modal" id="edit-todo-modal" closedby="any">
       <h2 class="modal-header">Edit Todo</h2>
 
-      <form method="dialog" class="modal-form">
+      <form method="dialog" class="modal-form" id="edit-todo-form">
         <div class="text-input-div">
           <label for="edit-todo-input">Title</label>
-          <input type="text" id="edit-todo-input" name="edit-todo-input" />
+          <input type="text" id="edit-todo-input" name="title" />
         </div>
 
         <div class="description-div">
           <label for="edit-todo-description">Description</label>
           <textarea
             id="edit-todo-description"
-            name="edit-todo-description"
+            name="description"
             rows="4"
           ></textarea>
         </div>
 
         <div class="due-date-div">
           <label for="edit-todo-due-date">Due Date</label>
-          <input
-            type="date"
-            id="edit-todo-due-date"
-            name="edit-todo-due-date"
-          />
+          <input type="date" id="edit-todo-due-date" name="due-date" />
         </div>
 
         <div class="priority-div">
           <label for="edit-todo-priority">Priority</label>
-          <select id="edit-todo-priority" name="edit-todo-priority">
+          <select id="edit-todo-priority" name="priority">
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
